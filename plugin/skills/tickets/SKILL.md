@@ -534,7 +534,7 @@ a ticket back to a working state; the two tools are disjoint on purpose.
 
 Before opening tickets or routing inquiries, discover available options and contacts:
 
-- `search_contacts(search, limit=8)`: Search existing contacts by customer name, email address, or phone number. Returns matching contacts with their `id`, `name`, `email`, and `phone`. Ideal for resolving `contact_id` before opening a ticket.
+- `search_contacts(search, limit=8, include_test_accounts=False)`: Search existing contacts by customer name, email address, or phone number. Returns matching contacts with their `id`, `name`, `email`, `phone`, and `is_test_account` (boolean, defaulting to `False` on older desks). Test accounts are excluded by default (`include_test_accounts=False`); pass `include_test_accounts=True` only when explicitly asked to include test accounts (non-boolean values such as `"false"` or `1` are rejected client-side). Ticket `requester` blocks on `list_tickets` and `get_ticket` also surface `is_test_account`. Ideal for resolving `contact_id` before opening a ticket.
 - `get_ticket_options()`: Fetches available ticket categories/types, ticket sources, groups/teams, agents, and priorities from the desk. Always consult this when unsure of valid group IDs, source slugs, or category slugs.
 
 ## Opening a ticket

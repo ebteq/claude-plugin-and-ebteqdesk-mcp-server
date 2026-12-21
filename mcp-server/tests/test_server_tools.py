@@ -503,7 +503,7 @@ async def test_argument_schemas(tools) -> None:
     assert set(props("upload_kb_media")) == {"file_path"}
 
     # Contacts & ticket options
-    assert set(props("search_contacts")) == {"search", "limit"}
+    assert set(props("search_contacts")) == {"search", "limit", "include_test_accounts"}
     assert set(props("get_ticket_options")) == set()
 
     # To-Do Kanban tools

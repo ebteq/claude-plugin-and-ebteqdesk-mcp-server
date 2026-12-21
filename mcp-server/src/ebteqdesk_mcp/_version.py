@@ -890,4 +890,18 @@ __all__ = ["__version__"]
 #: the same file were not re-read in this release. The other three skills were
 #: not re-read either, and their lines stay where they were: `tickets` at
 #: 4.4.0, `knowledge-base` and `escalations` at 4.3.0.
-__version__ = "6.0.0"
+#:
+#: 6.1.0 — TEST-ACCOUNT FILTERING AND VISIBILITY ON CONTACTS & TICKETS
+#: (EBTEQ-44). A MINOR, on the ordinary rule: nothing an existing caller wrote
+#: can break. `search_contacts` gains one optional strict-boolean argument,
+#: `include_test_accounts: bool = False`. When omitted or `False`, test
+#: accounts are excluded server-side and the query parameter is omitted on the
+#: wire; when `True`, `include_test_accounts=true` is forwarded to
+#: `GET /api/v1/contacts`; non-boolean values (such as `"false"` or `1`) fail
+#: fast with `ValueError` / `ToolError` before any request is sent. Contact
+#: records from `search_contacts` (and any single-contact read) plus the
+#: contact/requester block on ticket payloads (`get_ticket`, `list_tickets`,
+#: etc.) now surface `is_test_account` as a bare boolean, defaulting to `False`
+#: when omitted by older desks. All existing `untrusted_content` wrapping
+#: (including `_business_text()` on third-party POS strings) is preserved.
+__version__ = "6.1.0"

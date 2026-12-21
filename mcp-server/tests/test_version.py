@@ -68,3 +68,7 @@ def test_the_version_is_three_numeric_parts(part: str) -> None:
 
 def test_the_version_has_three_parts() -> None:
     assert len(__version__.split(".")) == 3
+
+
+def test_the_version_is_bumped_for_ebteq_44_minor() -> None:
+    assert __version__ == "6.1.0"
