@@ -1377,15 +1377,33 @@ class EbteqdeskClient:
         search: str,
         *,
         limit: int = 8,
+        include_test_accounts: bool = False,
     ) -> dict[str, Any]:
-        """GET /api/v1/contacts?search={q}&limit={limit} — search contacts.
+        """GET /api/v1/contacts?search={q}&limit={limit}[&include_test_accounts=true] — search contacts.
 
         `search` is the search query (name, email, or phone number).
         `limit` is the maximum number of results (default 8).
+        `include_test_accounts` is an optional strict boolean (default ``False``).
+        When ``False``, test accounts are excluded server-side and the query
+        parameter is omitted to stay wire-compatible with older desks. When
+        ``True``, ``include_test_accounts=true`` is forwarded. Non-boolean
+        values (such as ``"false"`` or ``1``) fail fast with ``ValueError``
+        before any HTTP request is made.
+
+        Contact rows carry ``is_test_account`` (boolean) on desks that support
+        test-account flagging; older desks may omit it.
 
         Requires the `ticket:read` scope.
         """
+        if not isinstance(include_test_accounts, bool):
+            raise ValueError(
+                "include_test_accounts must be a boolean (True or False), "
+                f"not {type(include_test_accounts).__name__}: {include_test_accounts!r}."
+            )
+
         params: dict[str, Any] = {"search": search, "limit": limit}
+        if include_test_accounts:
+            params["include_test_accounts"] = "true"
         return await self._get("/api/v1/contacts", params=params)
 
     async def get_ticket_options(self) -> dict[str, Any]:
